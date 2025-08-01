@@ -127,10 +127,11 @@ describe('Functionality', function () {
     form.append('themFiles', util.file('small1.dat'))
 
     util.submitForm(parser, form, function (err, req) {
+      const path = require('path')
       assert.ifError(err)
       assert.strictEqual(req.files.length, 2)
-      assert.ok(req.files[0].path.indexOf('/testforme-') >= 0)
-      assert.ok(req.files[1].path.indexOf('/testforme-') >= 0)
+      assert.ok(path.basename(req.files[0].destination).startsWith('testforme-'))
+      assert.ok(path.basename(req.files[1].destination).startsWith('testforme-'))
       done()
     })
   })
